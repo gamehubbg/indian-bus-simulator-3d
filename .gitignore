@@ -1,0 +1,19 @@
+# Godot 4 cache (re-generated on import — do not commit)
+.godot/
+
+# Build / export outputs
+build/
+dist/
+export.cfg
+export_credentials.cfg
+*.exe
+*.pck
+*.zip
+*.tmp
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
