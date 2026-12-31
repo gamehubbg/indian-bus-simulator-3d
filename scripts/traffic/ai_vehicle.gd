@@ -809,7 +809,7 @@ func _compute_desired_speed(delta: float, fwd: Vector3, right: Vector3, proj: Di
 	var query = PhysicsRayQueryParameters3D.create(from, to, 1, excl)
 	var hit: Dictionary = space.intersect_ray(query)
 	if not hit.is_empty():
-		var hit_d: float = float(hit["distance"]) - half_len
+		var hit_d: float = from.distance_to(hit["position"]) - half_len
 		var gap: float = 3.5 + speed_ms * 1.1
 		if hit_d < gap:
 			var collider = hit["collider"]
