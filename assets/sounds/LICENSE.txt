@@ -1,0 +1,24 @@
+Audio Asset License (Indian Bus Simulator project)
+==================================================
+
+All .wav sound files in this folder (assets/sounds/) are 100% original,
+procedurally synthesized audio assets created by the project's Python tool:
+
+  tools/generate_sounds.py
+
+No third-party recordings, samples, music libraries, or external audio assets
+were used. The sounds were generated algorithmically using Python's standard
+library only (wave, struct, math, random, os, array).
+
+License: CC0 1.0 Universal (Public Domain Dedication)
+------------------------------------------------------
+To the extent possible under law, the author(s) of these generated sound files
+have dedicated these assets to the public domain worldwide under CC0 1.0.
+
+You can copy, modify, distribute, and perform the work, even for commercial
+purposes, all without asking permission.
+
+CC0 1.0 legal code: https://creativecommons.org/publicdomain/zero/1.0/
+
+Generated: 2026-12-31
+Sample format: 16-bit PCM, mono, 22050 Hz
