@@ -83,13 +83,11 @@ func _collect_node_ids() -> void:
 
 func _add_nodes(n: RoadNetworkScript) -> void:
 	var table: Dictionary = node_pos_table.get(map_id, {})
-	print("DBG_NODEIDS: ", node_ids)
 	for id in node_ids:
 		var pos: Vector3 = Vector3.ZERO
 		if table.has(id):
 			pos = table[id]
 		n.add_node(id, pos)
-		print("DBG_ADDNODE: ", id)
 	if map_id == "mp_heartland":
 		depot_pos = Vector3(0, 0, 1500)
 	elif map_id == "yamuna_expressway":
@@ -131,6 +129,8 @@ func _add_road_edges(n: RoadNetworkScript) -> void:
 		hub = "delhi_isbt"
 	if map_id == "western_ghats":
 		hub = "mumbai_bus"
+	if map_id == "himalayan_ghats":
+		hub = "mandi_bus"
 	if not seen.has(_edge_key("depot", hub)):
 		n.add_road({"id": "road_depot", "a": "depot", "b": hub, "lanes": 2, "kind": "highway", "speed_limit": 60.0, "lane_width": 3.4})
 
@@ -158,6 +158,11 @@ func build() -> void:
 
 func _ready() -> void:
 	build()
+
+func get_net() -> RefCounted:
+	if net == null:
+		return null
+	return net
 
 func _pos_of(id: String) -> Vector3:
 	if not node_pos_table.has(map_id):
