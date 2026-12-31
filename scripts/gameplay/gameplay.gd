@@ -162,13 +162,13 @@ func _setup_passengers() -> void:
 		return
 	var ps: Node = PassengerSystemScript.new()
 	var fare_flag: bool = bool(mode_def.get("fares", true))
-	ps.setup(bus, route_data, stops_info, mode_def, fare_flag)
 	var names: Array = []
 	if route.has("stops"):
 		for s in route["stops"]:
 			names.append(s["name"])
-	pass_system.set_stop_names(names)
 	add_child(ps)
+	ps.set_stop_names(names)
+	ps.setup(bus, route_data, stops_info, mode_def, fare_flag)
 	pass_system = ps
 
 

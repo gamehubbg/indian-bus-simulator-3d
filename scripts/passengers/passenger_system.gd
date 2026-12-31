@@ -105,6 +105,8 @@ func serve_stop(stop_idx: int) -> void:
 			var step: Vector3 = p.global_position + Vector3(0, 0, -2.0)
 			p.walk_to_points([step], 1.2, "leaving")
 			onboard.erase(p)
+			_seat_used.erase(p.assigned_anchor)
+			_pending_tickets.erase(p)
 			passengers_delivered += 1
 			if mode_def.get("fares", true) and not p.ticket_paid:
 				tickets_sold += 1
@@ -115,13 +117,13 @@ func serve_stop(stop_idx: int) -> void:
 		if anchor == null:
 			continue
 		p.attach_to_bus(bus)
-		p.assign_seat(anchor, false)
+		var standing: bool = anchor in _seat_anchor_list("stand_anchors")
+		p.assign_seat(anchor, standing)
 		p.snap_to_assigned_seat()
 		p.state = "seated"
 		waiting_by_stop[stop_idx].erase(p)
 		onboard.append(p)
 		passengers_boarded += 1
-		_seat_used.erase(anchor)
 		if mode_def.get("fares", true) and not p.ticket_paid:
 			_pending_tickets.append(p)
 	emit_signal("stop_completed", stop_idx)
@@ -159,7 +161,7 @@ func update(dt: float) -> void:
 			p.patience = maxf(0.0, p.patience - 0.6 * dt)
 	if bus != null:
 		for p in onboard:
-			if p.state == "seated" and not p.ticket_paid and not auto_conductor:
+			if p.state == "seated" and not p.ticket_paid and not auto_conductor and not _pending_tickets.has(p):
 				_pending_tickets.append(p)
 
 func get_satisfaction() -> float:
